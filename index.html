@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban — барбершоп в Москве</title>
+<style>
+:root{
+  --bg:#141414; --surface:#1d1d1d; --line:#333; --text:#ece8e1; --muted:#a39e95; --accent:#d9c7a3; --accent-ink:#141414;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,6vw,40px);margin-bottom:28px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:4px;padding:15px 30px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-height:48px}
+.btn:hover{background:#e6d7b8}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:700 24px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+nav{display:flex;gap:20px;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--text)}
+@media(max-width:560px){nav{display:none}}
+
+.hero{padding:72px 0 88px;border-top:0}
+.hero .kicker{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,11vw,84px);max-width:11ch;margin-bottom:22px}
+.hero p{color:var(--muted);max-width:34em;margin:0 0 34px;font-size:18px}
+.shimmer{color:var(--text);background:linear-gradient(100deg,#cfc9bd 0%,#cfc9bd 38%,#d9c7a3 46%,#ffffff 50%,#d9c7a3 54%,#cfc9bd 62%,#cfc9bd 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+
+.prices{list-style:none;margin:0;padding:0}
+.prices li{display:flex;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.prices li:first-child{border-top:1px solid var(--line)}
+.prices .name{font:700 22px Georgia,serif}
+.prices .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:16px}
+.prices .sum{font-size:22px;white-space:nowrap}
+.prices small{display:block;color:var(--muted);font:400 14px system-ui,sans-serif;margin-top:2px}
+
+.masters{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:560px){.masters{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.photo{aspect-ratio:4/5;background:#262626;display:flex;align-items:flex-end;justify-content:center}
+.photo svg{width:70%;height:auto;fill:#3a3a3a}
+.photo{position:relative;overflow:hidden}
+.photo .person{transform-origin:50% 100%;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.photo .scissors{position:absolute;top:14px;right:14px;width:56px;height:56px;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.scissors .b1,.scissors .b2{transform-box:view-box;transform-origin:30px 29px}
+.scissors .b1{animation:snip1 2.6s ease-in-out infinite}
+.scissors .b2{animation:snip2 2.6s ease-in-out infinite}
+@keyframes snip1{0%,45%,100%{transform:rotate(0)}12%,32%{transform:rotate(-16deg)}22%{transform:rotate(-2deg)}}
+@keyframes snip2{0%,45%,100%{transform:rotate(0)}12%,32%{transform:rotate(16deg)}22%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.shimmer,.photo .person,.scissors .b1,.scissors .b2{animation:none}}
+.card .info{padding:18px 20px 22px}
+.card h3{font-size:22px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+
+form{display:grid;gap:18px;max-width:560px}
+label{display:grid;gap:7px;font-size:14px;color:var(--muted)}
+input,select{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:13px 14px;font:16px system-ui,sans-serif;min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+.ok{display:none;background:var(--surface);border:1px solid var(--accent);border-radius:6px;padding:20px;max-width:560px}
+.ok.show{display:block}
+.err{color:#e0a29a;font-size:14px;min-height:1em;margin:0}
+
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:start}
+@media(max-width:700px){.contact{grid-template-columns:1fr}}
+.contact dl{margin:0 0 22px}
+.contact dt{color:var(--muted);font-size:14px;margin-top:14px}
+.contact dd{margin:2px 0 0;font-size:18px}
+.map{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#1a1a1a}
+.map svg{display:block;width:100%;height:auto}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Urban</a>
+    <nav><a href="#services">Услуги</a><a href="#masters">Мастера</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+  </header>
+</div>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div class="kicker">Барбершоп · Москва</div>
+    <h1 class="shimmer">Стрижка, которая держит форму</h1>
+    <p>«Urban» — мужские стрижки и уход за бородой. Без спешки, по записи, с вниманием к деталям.</p>
+    <a class="btn" href="#booking">Записаться</a>
+  </div></section>
+
+  <section id="services"><div class="wrap">
+    <h2>Услуги и цены</h2>
+    <ul class="prices">
+      <li><span class="name">Стрижка</span><span class="dots"></span><span class="sum">1 500 ₽</span></li>
+      <li><span class="name">Борода</span><span class="dots"></span><span class="sum">900 ₽</span></li>
+      <li><span class="name">Комплекс<small>стрижка + борода</small></span><span class="dots"></span><span class="sum">2 200 ₽</span></li>
+    </ul>
+  </div></section>
+
+  <section id="masters"><div class="wrap">
+    <h2>Мастера</h2>
+    <div class="masters">
+      <article class="card">
+        <div class="photo" role="img" aria-label="Фото мастера Артёма (заглушка)"><svg class="person" viewBox="0 0 120 140"><circle cx="60" cy="48" r="26"/><path d="M8 140c0-34 22-54 52-54s52 20 52 54z"/></svg><svg class="scissors" viewBox="0 0 60 60" aria-hidden="true"><g class="b1"><path d="M20 52L40 6"/><circle cx="17" cy="54" r="4"/></g><g class="b2"><path d="M40 52L20 6"/><circle cx="43" cy="54" r="4"/></g></svg></div>
+        <div class="info"><h3>Артём</h3><p>Старший барбер · классические и фейд-стрижки</p></div>
+      </article>
+      <article class="card">
+        <div class="photo" role="img" aria-label="Фото мастера Дениса (заглушка)"><svg viewBox="0 0 120 140"><circle cx="60" cy="48" r="26"/><path d="M8 140c0-34 22-54 52-54s52 20 52 54z"/></svg></div>
+        <div class="info"><h3>Денис</h3><p>Барбер · борода, оформление, уход</p></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="booking"><div class="wrap">
+    <h2>Запись</h2>
+    <form id="form" novalidate>
+      <label>Имя<input id="name" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться" required></label>
+      <label>Телефон<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label>
+      <label>Услуга
+        <select id="service" name="service" required>
+          <option value="Стрижка — 1 500 ₽">Стрижка — 1 500 ₽</option>
+          <option value="Борода — 900 ₽">Борода — 900 ₽</option>
+          <option value="Комплекс — 2 200 ₽">Комплекс — 2 200 ₽</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Дата<input id="date" name="date" type="date" required></label>
+        <label>Время<select id="time" name="time" required></select></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+    <div class="ok" id="ok" role="status"></div>
+  </div></section>
+
+  <section id="contacts"><div class="wrap">
+    <h2>Адрес</h2>
+    <div class="contact">
+      <div>
+        <dl>
+          <dt>Адрес</dt><dd>Москва, ул. Покровка, 12</dd>
+          <dt>Часы работы</dt><dd>Ежедневно, 10:00–22:00</dd>
+          <dt>Телефон</dt><dd><a href="tel:+74950000000">+7 (495) 000-00-00</a></dd>
+        </dl>
+        <a class="btn" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%2C%2012" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 520 360" role="img" aria-label="Схема проезда: барбершоп Urban на Покровке">
+          <rect width="520" height="360" fill="#1a1a1a"/>
+          <g stroke="#2c2c2c" stroke-width="14" fill="none" stroke-linecap="round">
+            <path d="M-10 250 L200 210 L330 150 L540 90"/>
+            <path d="M120 -10 L160 370"/><path d="M380 -10 L340 370"/>
+            <path d="M-10 90 L540 150"/><path d="M-10 320 L540 290"/>
+          </g>
+          <g fill="#222"><rect x="190" y="230" width="120" height="50" rx="4"/><rect x="30" y="140" width="70" height="60" rx="4"/><rect x="400" y="180" width="90" height="70" rx="4"/><rect x="200" y="30" width="130" height="60" rx="4"/></g>
+          <text x="40" y="236" fill="#6e6a63" font-size="13" font-family="system-ui,sans-serif">Покровка</text>
+          <g transform="translate(250 190)"><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z" fill="#d9c7a3"/><circle cy="-40" r="8" fill="#141414"/></g>
+        </svg>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">© Urban, барбершоп · Москва</div></footer>
+
+<script>
+(function(){
+  var time=document.getElementById('time'),date=document.getElementById('date');
+  for(var h=10;h<=21;h++){var o=document.createElement('option');o.value=o.textContent=(h<10?'0':'')+h+':00';time.appendChild(o);}
+  var d=new Date(),pad=function(n){return(n<10?'0':'')+n};
+  var today=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  date.min=today;date.value=today;
+
+  var phone=document.getElementById('phone');
+  phone.addEventListener('input',function(){
+    var v=phone.value.replace(/[^\d+]/g,'');
+    phone.value=v.slice(0,13);
+  });
+
+  var form=document.getElementById('form'),err=document.getElementById('err'),ok=document.getElementById('ok');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    var digits=phone.value.replace(/\D/g,'');
+    if(name.length<2){err.textContent='Укажите имя.';return;}
+    if(digits.length<10){err.textContent='Проверьте номер телефона.';return;}
+    if(!date.value){err.textContent='Выберите дату.';return;}
+    err.textContent='';
+    var parts=date.value.split('-'),ds=parts[2]+'.'+parts[1]+'.'+parts[0];
+    ok.innerHTML='';
+    var h=document.createElement('h3');h.textContent='Заявка принята';
+    var p=document.createElement('p');
+    p.textContent=name+', ждём вас '+ds+' в '+time.value+'. Услуга: '+document.getElementById('service').value+'. Мы позвоним на '+phone.value+' для подтверждения.';
+    ok.appendChild(h);ok.appendChild(p);
+    ok.classList.add('show');form.style.display='none';
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
